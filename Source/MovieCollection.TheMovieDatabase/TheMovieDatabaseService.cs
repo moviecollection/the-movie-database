@@ -51,8 +51,9 @@
         /// Gets the account details by session id.
         /// </summary>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<AccountDetails>> GetAccountDetailsAsync(string sessionId)
+        public Task<HttpResponse<AccountDetails>> GetAccountDetailsAsync(string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -64,7 +65,7 @@
                 ["session_id"] = sessionId,
             };
 
-            return GetJsonAsync<AccountDetails>("/account", parameters);
+            return GetJsonAsync<AccountDetails>("/account", parameters, cancellationToken);
         }
 
         // TODO: Account: GetAccountCreatedLists
@@ -75,8 +76,9 @@
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
         /// <param name="page">The page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetAccountFavoriteMoviesAsync(int accountId, string sessionId, int? page = null)
+        public Task<HttpResponse<PagedResult<Movie>>> GetAccountFavoriteMoviesAsync(int accountId, string sessionId, int? page = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -94,7 +96,7 @@
                 parameters.Add("page", page.Value);
             }
 
-            return GetJsonAsync<PagedResult<Movie>>($"/account/{accountId}/favorite/movies", parameters);
+            return GetJsonAsync<PagedResult<Movie>>($"/account/{accountId}/favorite/movies", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -103,8 +105,9 @@
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
         /// <param name="page">The page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetAccountFavoriteTVShowsAsync(int accountId, string sessionId, int? page = null)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetAccountFavoriteTVShowsAsync(int accountId, string sessionId, int? page = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -122,7 +125,7 @@
                 parameters.Add("page", page.Value);
             }
 
-            return GetJsonAsync<PagedResult<TVShow>>($"/account/{accountId}/favorite/tv", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>($"/account/{accountId}/favorite/tv", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -132,8 +135,9 @@
         /// <param name="isFavorite">The value indicating whether the movie is favorite.</param>
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> SetMovieFavoriteAsync(int movieId, bool isFavorite, int accountId, string sessionId)
+        public Task<HttpResponse<Response>> SetMovieFavoriteAsync(int movieId, bool isFavorite, int accountId, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -152,7 +156,7 @@
                 favorite = isFavorite,
             };
 
-            return PostJsonAsync<Response>($"/account/{accountId}/favorite", parameters, request);
+            return PostJsonAsync<Response>($"/account/{accountId}/favorite", parameters, request, cancellationToken);
         }
 
         /// <summary>
@@ -162,8 +166,9 @@
         /// <param name="isFavorite">The value indicating whether the tv show is favorite.</param>
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> SetTVShowFavoriteAsync(int tvShowId, bool isFavorite, int accountId, string sessionId)
+        public Task<HttpResponse<Response>> SetTVShowFavoriteAsync(int tvShowId, bool isFavorite, int accountId, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -182,7 +187,7 @@
                 favorite = isFavorite,
             };
 
-            return PostJsonAsync<Response>($"/account/{accountId}/favorite", parameters, request);
+            return PostJsonAsync<Response>($"/account/{accountId}/favorite", parameters, request, cancellationToken);
         }
 
         /// <summary>
@@ -191,8 +196,9 @@
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
         /// <param name="page">The page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<RatedMovie>>> GetAccountRatedMoviesAsync(int accountId, string sessionId, int? page = null)
+        public Task<HttpResponse<PagedResult<RatedMovie>>> GetAccountRatedMoviesAsync(int accountId, string sessionId, int? page = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -210,7 +216,7 @@
                 parameters.Add("page", page.Value);
             }
 
-            return GetJsonAsync<PagedResult<RatedMovie>>($"/account/{accountId}/rated/movies", parameters);
+            return GetJsonAsync<PagedResult<RatedMovie>>($"/account/{accountId}/rated/movies", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -219,8 +225,9 @@
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
         /// <param name="page">The page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<RatedTVShow>>> GetAccountRatedTVShowsAsync(int accountId, string sessionId, int? page = null)
+        public Task<HttpResponse<PagedResult<RatedTVShow>>> GetAccountRatedTVShowsAsync(int accountId, string sessionId, int? page = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -238,7 +245,7 @@
                 parameters.Add("page", page.Value);
             }
 
-            return GetJsonAsync<PagedResult<RatedTVShow>>($"/account/{accountId}/rated/tv", parameters);
+            return GetJsonAsync<PagedResult<RatedTVShow>>($"/account/{accountId}/rated/tv", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -247,8 +254,9 @@
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
         /// <param name="page">The page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<RatedEpisode>>> GetAccountRatedTVShowEpisodesAsync(int accountId, string sessionId, int? page = null)
+        public Task<HttpResponse<PagedResult<RatedEpisode>>> GetAccountRatedTVShowEpisodesAsync(int accountId, string sessionId, int? page = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -266,7 +274,7 @@
                 parameters.Add("page", page.Value);
             }
 
-            return GetJsonAsync<PagedResult<RatedEpisode>>($"/account/{accountId}/rated/tv/episodes", parameters);
+            return GetJsonAsync<PagedResult<RatedEpisode>>($"/account/{accountId}/rated/tv/episodes", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -275,8 +283,9 @@
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
         /// <param name="page">The page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetAccountMovieWatchlistAsync(int accountId, string sessionId, int? page = null)
+        public Task<HttpResponse<PagedResult<Movie>>> GetAccountMovieWatchlistAsync(int accountId, string sessionId, int? page = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -294,7 +303,7 @@
                 parameters.Add("page", page.Value);
             }
 
-            return GetJsonAsync<PagedResult<Movie>>($"/account/{accountId}/watchlist/movies", parameters);
+            return GetJsonAsync<PagedResult<Movie>>($"/account/{accountId}/watchlist/movies", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -303,8 +312,9 @@
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
         /// <param name="page">The page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetAccountTVShowWatchlistAsync(int accountId, string sessionId, int? page = null)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetAccountTVShowWatchlistAsync(int accountId, string sessionId, int? page = null, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -322,7 +332,7 @@
                 parameters.Add("page", page.Value);
             }
 
-            return GetJsonAsync<PagedResult<TVShow>>($"/account/{accountId}/watchlist/tv", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>($"/account/{accountId}/watchlist/tv", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -332,8 +342,9 @@
         /// <param name="isWatchlist">The value indicating whether the movie is on watchlist.</param>
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> SetMovieWatchlistAsync(int movieId, bool isWatchlist, int accountId, string sessionId)
+        public Task<HttpResponse<Response>> SetMovieWatchlistAsync(int movieId, bool isWatchlist, int accountId, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -352,7 +363,7 @@
                 watchlist = isWatchlist,
             };
 
-            return PostJsonAsync<Response>($"/account/{accountId}/watchlist", parameters, request);
+            return PostJsonAsync<Response>($"/account/{accountId}/watchlist", parameters, request, cancellationToken);
         }
 
         /// <summary>
@@ -362,8 +373,9 @@
         /// <param name="isWatchlist">The value indicating whether the tv show is on watchlist.</param>
         /// <param name="accountId">The account id.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> SetTVShowWatchlistAsync(int tvShowId, bool isWatchlist, int accountId, string sessionId)
+        public Task<HttpResponse<Response>> SetTVShowWatchlistAsync(int tvShowId, bool isWatchlist, int accountId, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -382,7 +394,7 @@
                 watchlist = isWatchlist,
             };
 
-            return PostJsonAsync<Response>($"/account/{accountId}/watchlist", parameters, request);
+            return PostJsonAsync<Response>($"/account/{accountId}/watchlist", parameters, request, cancellationToken);
         }
 
         // TODO: Authentication: CreateGuestSession
@@ -390,25 +402,27 @@
         /// <summary>
         /// Creates a temporary request token that can be used to validate a tmdb user login.
         /// </summary>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<RequestTokenResult>> CreateRequestTokenAsync()
+        public Task<HttpResponse<RequestTokenResult>> CreateRequestTokenAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<RequestTokenResult>("/authentication/token/new");
+            return GetJsonAsync<RequestTokenResult>("/authentication/token/new", null, cancellationToken);
         }
 
         /// <summary>
         /// You can use this method to create a fully valid session id once a user has validated the request token.
         /// </summary>
         /// <param name="requestToken">The approved request token.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<SessionResult>> CreateSessionAsync(string requestToken)
+        public Task<HttpResponse<SessionResult>> CreateSessionAsync(string requestToken, CancellationToken cancellationToken = default)
         {
             var request = new
             {
                 request_token = requestToken,
             };
 
-            return PostJsonAsync<SessionResult>("/authentication/session/new", request);
+            return PostJsonAsync<SessionResult>("/authentication/session/new", request, cancellationToken);
         }
 
         /// <summary>
@@ -421,8 +435,9 @@
         /// <param name="username">The username to login.</param>
         /// <param name="password">The password to login.</param>
         /// <param name="requestToken">The approved request token.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<SessionResult>> CreateSessionWithLoginAsync(string username, string password, string requestToken)
+        public Task<HttpResponse<SessionResult>> CreateSessionWithLoginAsync(string username, string password, string requestToken, CancellationToken cancellationToken = default)
         {
             var request = new
             {
@@ -431,7 +446,7 @@
                 request_token = requestToken,
             };
 
-            return PostJsonAsync<SessionResult>("/authentication/token/validate_with_login", request);
+            return PostJsonAsync<SessionResult>("/authentication/token/validate_with_login", request, cancellationToken);
         }
 
         // TODO: Authentication: CreateSessionFromV4
@@ -440,8 +455,9 @@
         /// If you would like to delete (or "logout") from a session, call this method with a valid session id.
         /// </summary>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> DeleteSessionAsync(string sessionId)
+        public Task<HttpResponse<Response>> DeleteSessionAsync(string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -453,25 +469,27 @@
                 session_id = sessionId,
             };
 
-            return DeleteJsonAsync<Response>("/authentication/session", request);
+            return DeleteJsonAsync<Response>("/authentication/session", request, cancellationToken);
         }
 
         /// <summary>
         /// Get an up to date list of the officially supported movie certifications on tmdb.
         /// </summary>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CertificationsResult>> GetMovieCertificationsAsync()
+        public Task<HttpResponse<CertificationsResult>> GetMovieCertificationsAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CertificationsResult>("/certification/movie/list");
+            return GetJsonAsync<CertificationsResult>("/certification/movie/list", null, cancellationToken);
         }
 
         /// <summary>
         /// Get an up to date list of the officially supported TV show certifications on tmdb.
         /// </summary>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CertificationsResult>> GetTVShowCertificationsAsync()
+        public Task<HttpResponse<CertificationsResult>> GetTVShowCertificationsAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CertificationsResult>("/certification/tv/list");
+            return GetJsonAsync<CertificationsResult>("/certification/tv/list", null, cancellationToken);
         }
 
         // TODO: Changes: GetMovieChanges
@@ -482,50 +500,55 @@
         /// Get collection details by id.
         /// </summary>
         /// <param name="collectionId">Id of the collection.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CollectionDetails>> GetCollectionDetailsAsync(int collectionId)
+        public Task<HttpResponse<CollectionDetails>> GetCollectionDetailsAsync(int collectionId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CollectionDetails>($"/collection/{collectionId}");
+            return GetJsonAsync<CollectionDetails>($"/collection/{collectionId}", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the images for a collection by id.
         /// </summary>
         /// <param name="collectionId">Id of the collection.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ImagesResult>> GetCollectionImagesAsync(int collectionId)
+        public Task<HttpResponse<ImagesResult>> GetCollectionImagesAsync(int collectionId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<ImagesResult>($"/collection/{collectionId}/images");
+            return GetJsonAsync<ImagesResult>($"/collection/{collectionId}/images", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the list translations for a collection by id.
         /// </summary>
         /// <param name="collectionId">Id of the collection.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TranslationsResult<CollectionTranslationData>>> GetCollectionTranslationsAsync(int collectionId)
+        public Task<HttpResponse<TranslationsResult<CollectionTranslationData>>> GetCollectionTranslationsAsync(int collectionId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TranslationsResult<CollectionTranslationData>>($"/collection/{collectionId}/translations");
+            return GetJsonAsync<TranslationsResult<CollectionTranslationData>>($"/collection/{collectionId}/translations", null, cancellationToken);
         }
 
         /// <summary>
         /// Get a company details by id.
         /// </summary>
         /// <param name="companyId">Id of the company.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CompanyDetails>> GetCompanyDetailsAsync(int companyId)
+        public Task<HttpResponse<CompanyDetails>> GetCompanyDetailsAsync(int companyId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CompanyDetails>($"/company/{companyId}");
+            return GetJsonAsync<CompanyDetails>($"/company/{companyId}", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the alternative names of a company.
         /// </summary>
         /// <param name="companyId">Id of the company.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<CompanyName>>> GetCompanyAlternativeNamesAsync(int companyId)
+        public Task<HttpResponse<BasicResult<CompanyName>>> GetCompanyAlternativeNamesAsync(int companyId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<CompanyName>>($"/company/{companyId}/alternative_names");
+            return GetJsonAsync<BasicResult<CompanyName>>($"/company/{companyId}/alternative_names", null, cancellationToken);
         }
 
         /// <summary>
@@ -539,10 +562,11 @@
         /// An SVG can be scaled properly beyond those dimensions if you call them as a PNG.
         /// </remarks>
         /// <param name="companyId">Id of the company.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<OrganizationImages>> GetCompanyImagesAsync(int companyId)
+        public Task<HttpResponse<OrganizationImages>> GetCompanyImagesAsync(int companyId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<OrganizationImages>($"/company/{companyId}/images");
+            return GetJsonAsync<OrganizationImages>($"/company/{companyId}/images", null, cancellationToken);
         }
 
         // TODO: Configuration: GetApiConfiguration
@@ -556,10 +580,11 @@
         /// Get a movie or TV credit details by id.
         /// </summary>
         /// <param name="creditId">Id of the credit.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CreditDetailsResult>> GetCreditDetailsAsync(string creditId)
+        public Task<HttpResponse<CreditDetailsResult>> GetCreditDetailsAsync(string creditId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CreditDetailsResult>($"/credit/{creditId}");
+            return GetJsonAsync<CreditDetailsResult>($"/credit/{creditId}", null, cancellationToken);
         }
 
         /// <summary>
@@ -593,8 +618,9 @@
         /// Discover movies by different types of data like average rating, number of votes, genres and certifications.
         /// </summary>
         /// <param name="discover">An instance of the <see cref="NewDiscoverMovie"/> class.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> DiscoverMoviesAsync(NewDiscoverMovie discover)
+        public Task<HttpResponse<PagedResult<Movie>>> DiscoverMoviesAsync(NewDiscoverMovie discover, CancellationToken cancellationToken = default)
         {
             if (discover is null)
             {
@@ -636,7 +662,7 @@
                 parameters.Add("without_genres", string.Join(",", discover.WithoutGenreIds));
             }
 
-            return GetJsonAsync<PagedResult<Movie>>("/discover/movie", parameters);
+            return GetJsonAsync<PagedResult<Movie>>("/discover/movie", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -665,8 +691,9 @@
         /// Discover TV shows by different types of data like average rating, number of votes, genres, the network they aired on and air dates.
         /// </summary>
         /// <param name="discover">A new instance of the <see cref="NewDiscoverTVShow"/> class.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> DiscoverTVShowsAsync(NewDiscoverTVShow discover)
+        public Task<HttpResponse<PagedResult<TVShow>>> DiscoverTVShowsAsync(NewDiscoverTVShow discover, CancellationToken cancellationToken = default)
         {
             if (discover is null)
             {
@@ -705,7 +732,7 @@
                 parameters.Add("include_null_first_air_dates", discover.IncludeNullFirstAirDates);
             }
 
-            return GetJsonAsync<PagedResult<TVShow>>("/discover/tv", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>("/discover/tv", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -714,8 +741,9 @@
         /// </summary>
         /// <param name="externalId">External id (e.g. tt0141842 for imdb).</param>
         /// <param name="externalSource">External source name (e.g. imdb_id or tv_db_id).</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Find>> FindByExternalIdAsync(string externalId, string externalSource = "imdb_id")
+        public Task<HttpResponse<Find>> FindByExternalIdAsync(string externalId, string externalSource = "imdb_id", CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -723,25 +751,25 @@
                 ["external_source"] = externalSource,
             };
 
-            return GetJsonAsync<Find>($"/find/{externalId}", parameters);
+            return GetJsonAsync<Find>($"/find/{externalId}", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get the list of official genres for movies.
         /// </summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<GenresResult>> GetMovieGenresAsync()
+        public Task<HttpResponse<GenresResult>> GetMovieGenresAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<GenresResult>("/genre/movie/list");
+            return GetJsonAsync<GenresResult>("/genre/movie/list", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the list of official genres for TV shows.
         /// </summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<GenresResult>> GetTVShowGenresAsync()
+        public Task<HttpResponse<GenresResult>> GetTVShowGenresAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<GenresResult>("/genre/tv/list");
+            return GetJsonAsync<GenresResult>("/genre/tv/list", null, cancellationToken);
         }
 
         // TODO: Guest Sessions: GetGuestSessionRatedMovies
@@ -752,10 +780,11 @@
         /// Get details about a keyword by id.
         /// </summary>
         /// <param name="keywordId">Id of the keyword.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<KeywordDetails>> GetKeywordDetailsAsync(int keywordId)
+        public Task<HttpResponse<KeywordDetails>> GetKeywordDetailsAsync(int keywordId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<KeywordDetails>($"/keyword/{keywordId}");
+            return GetJsonAsync<KeywordDetails>($"/keyword/{keywordId}", null, cancellationToken);
         }
 
         /// <summary>
@@ -765,10 +794,11 @@
         /// We highly recommend using <seealso cref="DiscoverMoviesAsync(int?, int)"/> instead of this method as it is much more flexible.
         /// </remarks>
         /// <param name="keywordId">Id of the keyword.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetKeywordMoviesAsync(int keywordId)
+        public Task<HttpResponse<PagedResult<Movie>>> GetKeywordMoviesAsync(int keywordId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<Movie>>($"/keyword/{keywordId}/movies");
+            return GetJsonAsync<PagedResult<Movie>>($"/keyword/{keywordId}/movies", null, cancellationToken);
         }
 
         // TODO: Lists: GetListDetails
@@ -783,15 +813,16 @@
         /// Get the primary information about a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<MovieDetails>> GetMovieDetailsAsync(int movieId)
+        public Task<HttpResponse<MovieDetails>> GetMovieDetailsAsync(int movieId, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["append_to_response"] = "credits,release_dates",
             };
 
-            return GetJsonAsync<MovieDetails>($"/movie/{movieId}", parameters);
+            return GetJsonAsync<MovieDetails>($"/movie/{movieId}", parameters, cancellationToken);
         }
 
         // TODO: Movies: GetMovieAccountStates
@@ -800,10 +831,11 @@
         /// Get all of the alternative titles for a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<AlternativeTitle>>> GetMovieAlternativeTitlesAsync(int movieId)
+        public Task<HttpResponse<BasicResult<AlternativeTitle>>> GetMovieAlternativeTitlesAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<AlternativeTitle>>($"/movie/{movieId}/alternative_titles");
+            return GetJsonAsync<BasicResult<AlternativeTitle>>($"/movie/{movieId}/alternative_titles", null, cancellationToken);
         }
 
         // TODO: Movies: GetMovieChanges
@@ -812,28 +844,31 @@
         /// Get the cast and crew for a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CreditsResult>> GetMovieCreditsAsync(int movieId)
+        public Task<HttpResponse<CreditsResult>> GetMovieCreditsAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CreditsResult>($"/movie/{movieId}/credits");
+            return GetJsonAsync<CreditsResult>($"/movie/{movieId}/credits", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the external ids for a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ExternalIds>> GetMovieExternalIdsAsync(int movieId)
+        public Task<HttpResponse<ExternalIds>> GetMovieExternalIdsAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<ExternalIds>($"/movie/{movieId}/external_ids");
+            return GetJsonAsync<ExternalIds>($"/movie/{movieId}/external_ids", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the images that belongs to a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ImagesResult>> GetMovieImagesAsync(int movieId)
+        public Task<HttpResponse<ImagesResult>> GetMovieImagesAsync(int movieId, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
@@ -842,37 +877,40 @@
                 parameters.Add("include_image_language", _options.ImageFallbackLanguages);
             }
 
-            return GetJsonAsync<ImagesResult>($"/movie/{movieId}/images", parameters);
+            return GetJsonAsync<ImagesResult>($"/movie/{movieId}/images", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get the movies that belong to a keyword.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<KeywordsResult>> GetMovieKeywordsAsync(int movieId)
+        public Task<HttpResponse<KeywordsResult>> GetMovieKeywordsAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<KeywordsResult>($"/movie/{movieId}/keywords");
+            return GetJsonAsync<KeywordsResult>($"/movie/{movieId}/keywords", null, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of lists that this movie belongs to.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<MovieListResult>> GetMovieListsAsync(int movieId)
+        public Task<HttpResponse<MovieListResult>> GetMovieListsAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<MovieListResult>($"/movie/{movieId}/lists");
+            return GetJsonAsync<MovieListResult>($"/movie/{movieId}/lists", null, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of recommended movies for a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetMovieRecommendationsAsync(int movieId)
+        public Task<HttpResponse<PagedResult<Movie>>> GetMovieRecommendationsAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<Movie>>($"/movie/{movieId}/recommendations");
+            return GetJsonAsync<PagedResult<Movie>>($"/movie/{movieId}/recommendations", null, cancellationToken);
         }
 
         /// <summary>
@@ -888,20 +926,22 @@
         /// </list>
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<ReleaseDatesResult>>> GetMovieReleaseDatesAsync(int movieId)
+        public Task<HttpResponse<BasicResult<ReleaseDatesResult>>> GetMovieReleaseDatesAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<ReleaseDatesResult>>($"/movie/{movieId}/release_dates");
+            return GetJsonAsync<BasicResult<ReleaseDatesResult>>($"/movie/{movieId}/release_dates", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the user reviews for a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ReviewResult>> GetMovieReviewsAsync(int movieId)
+        public Task<HttpResponse<ReviewResult>> GetMovieReviewsAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<ReviewResult>($"/movie/{movieId}/reviews");
+            return GetJsonAsync<ReviewResult>($"/movie/{movieId}/reviews", null, cancellationToken);
         }
 
         /// <summary>
@@ -910,35 +950,38 @@
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
         /// <param name="page">Specify which page to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetSimilarMoviesAsync(int movieId, int page = 1)
+        public Task<HttpResponse<PagedResult<Movie>>> GetSimilarMoviesAsync(int movieId, int page = 1, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<Movie>>($"/movie/{movieId}/similar", parameters);
+            return GetJsonAsync<PagedResult<Movie>>($"/movie/{movieId}/similar", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of translations that have been created for a movie.
         /// </summary>
         /// <param name="movieId">Id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TranslationsResult<MovieTranslationData>>> GetMovieTranslationsAsync(int movieId)
+        public Task<HttpResponse<TranslationsResult<MovieTranslationData>>> GetMovieTranslationsAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TranslationsResult<MovieTranslationData>>($"/movie/{movieId}/translations");
+            return GetJsonAsync<TranslationsResult<MovieTranslationData>>($"/movie/{movieId}/translations", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the videos that have been added to a movie.
         /// </summary>
         /// <param name="movieId">The id of the movie.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<Video>>> GetMovieVideosAsync(int movieId)
+        public Task<HttpResponse<BasicResult<Video>>> GetMovieVideosAsync(int movieId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<Video>>($"/movie/{movieId}/videos");
+            return GetJsonAsync<BasicResult<Video>>($"/movie/{movieId}/videos", null, cancellationToken);
         }
 
         // TODO: Movies: GetMovieWatchProviders
@@ -949,8 +992,9 @@
         /// <param name="movieId">The id of the movie.</param>
         /// <param name="value">The value of the rating which is expected to be between 0.5 and 10.0.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> SetMovieRatingAsync(int movieId, double value, string sessionId)
+        public Task<HttpResponse<Response>> SetMovieRatingAsync(int movieId, double value, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -967,7 +1011,7 @@
                 value = value,
             };
 
-            return PostJsonAsync<Response>($"/movie/{movieId}/rating", parameters, request);
+            return PostJsonAsync<Response>($"/movie/{movieId}/rating", parameters, request, cancellationToken);
         }
 
         /// <summary>
@@ -975,8 +1019,9 @@
         /// </summary>
         /// <param name="movieId">The id of the movie.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> DeleteMovieRatingAsync(int movieId, string sessionId)
+        public Task<HttpResponse<Response>> DeleteMovieRatingAsync(int movieId, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -988,7 +1033,7 @@
                 ["session_id"] = sessionId,
             };
 
-            return DeleteJsonAsync<Response>($"/movie/{movieId}/rating", parameters);
+            return DeleteJsonAsync<Response>($"/movie/{movieId}/rating", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -996,9 +1041,9 @@
         /// This is a live response and will continuously change.
         /// </summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<MovieDetails>> GetLatestMovieAsync()
+        public Task<HttpResponse<MovieDetails>> GetLatestMovieAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<MovieDetails>("/movie/latest");
+            return GetJsonAsync<MovieDetails>("/movie/latest", null, cancellationToken);
         }
 
         /// <summary>
@@ -1008,8 +1053,9 @@
         /// </summary>
         /// <param name="page">Page number to query.</param>
         /// <param name="region">Specific country.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<NowPlayingResult>> GetNowPlayingAsync(int page = 1, string region = null)
+        public Task<HttpResponse<NowPlayingResult>> GetNowPlayingAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1021,7 +1067,7 @@
                 parameters.Add("region", region);
             }
 
-            return GetJsonAsync<NowPlayingResult>("/movie/now_playing");
+            return GetJsonAsync<NowPlayingResult>("/movie/now_playing", null, cancellationToken);
         }
 
         /// <summary>
@@ -1030,8 +1076,9 @@
         /// </summary>
         /// <param name="page">Page number to query.</param>
         /// <param name="region">Specific country.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetPopularMoviesAsync(int page = 1, string region = null)
+        public Task<HttpResponse<PagedResult<Movie>>> GetPopularMoviesAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1043,7 +1090,7 @@
                 parameters.Add("region", region);
             }
 
-            return GetJsonAsync<PagedResult<Movie>>("/movie/popular");
+            return GetJsonAsync<PagedResult<Movie>>("/movie/popular", null, cancellationToken);
         }
 
         /// <summary>
@@ -1051,8 +1098,9 @@
         /// </summary>
         /// <param name="page">Page number to query.</param>
         /// <param name="region">Specific country.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetTopRatedMoviesAsync(int page = 1, string region = null)
+        public Task<HttpResponse<PagedResult<Movie>>> GetTopRatedMoviesAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1064,7 +1112,7 @@
                 parameters.Add("region", region);
             }
 
-            return GetJsonAsync<PagedResult<Movie>>("/movie/top_rated");
+            return GetJsonAsync<PagedResult<Movie>>("/movie/top_rated", null, cancellationToken);
         }
 
         /// <summary>
@@ -1074,8 +1122,9 @@
         /// </summary>
         /// <param name="page">Page number to query.</param>
         /// <param name="region">Specific country.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<NowPlayingResult>> GetUpcomingMoviesAsync(int page = 1, string region = null)
+        public Task<HttpResponse<NowPlayingResult>> GetUpcomingMoviesAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1087,27 +1136,29 @@
                 parameters.Add("region", region);
             }
 
-            return GetJsonAsync<NowPlayingResult>("/movie/upcoming");
+            return GetJsonAsync<NowPlayingResult>("/movie/upcoming", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the details of a network.
         /// </summary>
         /// <param name="networkId">Id of the network.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<NetworkDetails>> GetNetworkDetailsAsync(int networkId)
+        public Task<HttpResponse<NetworkDetails>> GetNetworkDetailsAsync(int networkId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<NetworkDetails>($"/network/{networkId}");
+            return GetJsonAsync<NetworkDetails>($"/network/{networkId}", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the alternative names of a network.
         /// </summary>
         /// <param name="networkId">Id of the network.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<CompanyName>>> GetNetworkAlternativeNamesAsync(int networkId)
+        public Task<HttpResponse<BasicResult<CompanyName>>> GetNetworkAlternativeNamesAsync(int networkId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<CompanyName>>($"/network/{networkId}/alternative_names");
+            return GetJsonAsync<BasicResult<CompanyName>>($"/network/{networkId}/alternative_names", null, cancellationToken);
         }
 
         /// <summary>
@@ -1118,10 +1169,11 @@
         /// An SVG can be scaled properly beyond those dimensions if you call them as a PNG.
         /// </summary>
         /// <param name="networkId">Id of the network.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<OrganizationImages>> GetNetworkImagesAsync(int networkId)
+        public Task<HttpResponse<OrganizationImages>> GetNetworkImagesAsync(int networkId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<OrganizationImages>($"/network/{networkId}/images");
+            return GetJsonAsync<OrganizationImages>($"/network/{networkId}/images", null, cancellationToken);
         }
 
         /// <summary>
@@ -1130,10 +1182,11 @@
         /// The weekly list tracks items over a 7 day period, with a 7 day half life.
         /// </summary>
         /// <param name="timeWindow">Time window (e.g. Day or Week).</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetTrendingMoviesAsync(TimeWindow timeWindow)
+        public Task<HttpResponse<PagedResult<Movie>>> GetTrendingMoviesAsync(TimeWindow timeWindow, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<Movie>>($"/trending/movie/{timeWindow.ToString().ToLowerInvariant()}");
+            return GetJsonAsync<PagedResult<Movie>>($"/trending/movie/{timeWindow.ToString().ToLowerInvariant()}", null, cancellationToken);
         }
 
         /// <summary>
@@ -1142,10 +1195,11 @@
         /// The weekly list tracks items over a 7 day period, with a 7 day half life.
         /// </summary>
         /// <param name="timeWindow">Time window (e.g. Day or Week).</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetTrendingTVShowsAsync(TimeWindow timeWindow)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetTrendingTVShowsAsync(TimeWindow timeWindow, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<TVShow>>($"/trending/tv/{timeWindow.ToString().ToLowerInvariant()}");
+            return GetJsonAsync<PagedResult<TVShow>>($"/trending/tv/{timeWindow.ToString().ToLowerInvariant()}", null, cancellationToken);
         }
 
         /// <summary>
@@ -1154,20 +1208,22 @@
         /// The weekly list tracks items over a 7 day period, with a 7 day half life.
         /// </summary>
         /// <param name="timeWindow">Time window (e.g. Day or Week).</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Person>>> GetTrendingPeopleAsync(TimeWindow timeWindow)
+        public Task<HttpResponse<PagedResult<Person>>> GetTrendingPeopleAsync(TimeWindow timeWindow, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<Person>>($"/trending/person/{timeWindow.ToString().ToLowerInvariant()}");
+            return GetJsonAsync<PagedResult<Person>>($"/trending/person/{timeWindow.ToString().ToLowerInvariant()}", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the primary person details by id.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PersonDetails>> GetPersonDetailsAsync(int personId)
+        public Task<HttpResponse<PersonDetails>> GetPersonDetailsAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PersonDetails>($"/person/{personId}");
+            return GetJsonAsync<PersonDetails>($"/person/{personId}", null, cancellationToken);
         }
 
         // TODO: People: GetPersonChanges
@@ -1176,103 +1232,113 @@
         /// Get the movie credits for a person.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PersonMovieCredits>> GetPersonMovieCreditsAsync(int personId)
+        public Task<HttpResponse<PersonMovieCredits>> GetPersonMovieCreditsAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PersonMovieCredits>($"/person/{personId}/movie_credits");
+            return GetJsonAsync<PersonMovieCredits>($"/person/{personId}/movie_credits", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the TV show credits for a person.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PersonTVShowCredits>> GetPersonTVShowCreditsAsync(int personId)
+        public Task<HttpResponse<PersonTVShowCredits>> GetPersonTVShowCreditsAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PersonTVShowCredits>($"/person/{personId}/tv_credits");
+            return GetJsonAsync<PersonTVShowCredits>($"/person/{personId}/tv_credits", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the movie and TV show credits together in a single response.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PersonCombinedCredits>> GetPersonCombinedCreditsAsync(int personId)
+        public Task<HttpResponse<PersonCombinedCredits>> GetPersonCombinedCreditsAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PersonCombinedCredits>($"/person/{personId}/combined_credits");
+            return GetJsonAsync<PersonCombinedCredits>($"/person/{personId}/combined_credits", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the external ids for a person. We currently support the following external sources.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ExternalIds>> GetPersonExternalIdsAsync(int personId)
+        public Task<HttpResponse<ExternalIds>> GetPersonExternalIdsAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<ExternalIds>($"/person/{personId}/external_ids");
+            return GetJsonAsync<ExternalIds>($"/person/{personId}/external_ids", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the images for a person.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PersonImageResult>> GetPersonImagesAsync(int personId)
+        public Task<HttpResponse<PersonImageResult>> GetPersonImagesAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PersonImageResult>($"/person/{personId}/images");
+            return GetJsonAsync<PersonImageResult>($"/person/{personId}/images", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the images that this person has been tagged in.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Image>>> GetPersonTaggedImagesAsync(int personId)
+        public Task<HttpResponse<PagedResult<Image>>> GetPersonTaggedImagesAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<Image>>($"/person/{personId}/tagged_images");
+            return GetJsonAsync<PagedResult<Image>>($"/person/{personId}/tagged_images", null, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of translations that have been created for a person.
         /// </summary>
         /// <param name="personId">Id of the person.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TranslationsResult<PersonTranslationData>>> GetPersonTranslationsAsync(int personId)
+        public Task<HttpResponse<TranslationsResult<PersonTranslationData>>> GetPersonTranslationsAsync(int personId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TranslationsResult<PersonTranslationData>>($"/person/{personId}/translations");
+            return GetJsonAsync<TranslationsResult<PersonTranslationData>>($"/person/{personId}/translations", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the most newly created person. This is a live response and will continuously change.
         /// </summary>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PersonDetails>> GetLatestPersonAsync()
+        public Task<HttpResponse<PersonDetails>> GetLatestPersonAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PersonDetails>("/person/latest");
+            return GetJsonAsync<PersonDetails>("/person/latest", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the list of popular people on tmdb. This list updates daily.
         /// </summary>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Person>>> GetPopularPeopleAsync()
+        public Task<HttpResponse<PagedResult<Person>>> GetPopularPeopleAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<Person>>("/person/popular");
+            return GetJsonAsync<PagedResult<Person>>("/person/popular", null, cancellationToken);
         }
 
         /// <summary>
         /// Get details of a review.
         /// </summary>
         /// <param name="reviewId">Id of the review.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ReviewDetails>> GetReviewDetailsAsync(string reviewId)
+        public Task<HttpResponse<ReviewDetails>> GetReviewDetailsAsync(string reviewId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(reviewId))
             {
                 throw new ArgumentException($"'{nameof(reviewId)}' cannot be null or whitespace", nameof(reviewId));
             }
 
-            return GetJsonAsync<ReviewDetails>($"/review/{reviewId}");
+            return GetJsonAsync<ReviewDetails>($"/review/{reviewId}", null, cancellationToken);
         }
 
         /// <summary>
@@ -1280,8 +1346,9 @@
         /// </summary>
         /// <param name="query">Query to search.</param>
         /// <param name="page">Page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Organization>>> SearchCompaniesAsync(string query, int page = 1)
+        public Task<HttpResponse<PagedResult<Organization>>> SearchCompaniesAsync(string query, int page = 1, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(query))
             {
@@ -1294,7 +1361,7 @@
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<Organization>>("/search/company", parameters);
+            return GetJsonAsync<PagedResult<Organization>>("/search/company", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1302,8 +1369,9 @@
         /// </summary>
         /// <param name="query">Search query.</param>
         /// <param name="page">Page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<SearchCollection>>> SearchCollectionsAsync(string query, int page = 1)
+        public Task<HttpResponse<PagedResult<SearchCollection>>> SearchCollectionsAsync(string query, int page = 1, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(query))
             {
@@ -1316,7 +1384,7 @@
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<SearchCollection>>("/search/collection", parameters);
+            return GetJsonAsync<PagedResult<SearchCollection>>("/search/collection", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1324,8 +1392,9 @@
         /// </summary>
         /// <param name="query">Search query.</param>
         /// <param name="page">page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Keyword>>> SearchKeywordsAsync(string query, int page = 1)
+        public Task<HttpResponse<PagedResult<Keyword>>> SearchKeywordsAsync(string query, int page = 1, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(query))
             {
@@ -1338,7 +1407,7 @@
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<Keyword>>("/search/keyword", parameters);
+            return GetJsonAsync<PagedResult<Keyword>>("/search/keyword", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1368,8 +1437,9 @@
         /// Search for movies.
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewSearchMovie"/> class.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> SearchMoviesAsync(NewSearchMovie search)
+        public Task<HttpResponse<PagedResult<Movie>>> SearchMoviesAsync(NewSearchMovie search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -1411,7 +1481,7 @@
                 parameters.Add("page", search.Page);
             }
 
-            return GetJsonAsync<PagedResult<Movie>>("/search/movie", parameters);
+            return GetJsonAsync<PagedResult<Movie>>("/search/movie", parameters, cancellationToken);
         }
 
         // TODO: Search: MultiSearch
@@ -1421,8 +1491,9 @@
         /// </summary>
         /// <param name="query">Search query.</param>
         /// <param name="page">Page number to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<SearchPeople>>> SearchPeopleAsync(string query, int page = 1)
+        public Task<HttpResponse<PagedResult<SearchPeople>>> SearchPeopleAsync(string query, int page = 1, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1430,7 +1501,7 @@
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<SearchPeople>>("/search/person", parameters);
+            return GetJsonAsync<PagedResult<SearchPeople>>("/search/person", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1456,8 +1527,9 @@
         /// Search for a TV show.
         /// </summary>
         /// <param name="search">An instance of the <see cref="NewSearchTVShow"/> class.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> SearchTVShowsAsync(NewSearchTVShow search)
+        public Task<HttpResponse<PagedResult<TVShow>>> SearchTVShowsAsync(NewSearchTVShow search, CancellationToken cancellationToken = default)
         {
             if (search is null)
             {
@@ -1489,22 +1561,23 @@
                 parameters.Add("page", search.Page);
             }
 
-            return GetJsonAsync<PagedResult<TVShow>>("/search/tv", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>("/search/tv", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get the primary TV Show details by id.
         /// </summary>
         /// <param name="tvShowId">Id of the TV show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TVShowDetails>> GetTVShowDetailsAsync(int tvShowId)
+        public Task<HttpResponse<TVShowDetails>> GetTVShowDetailsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["append_to_response"] = "credits,external_ids,content_ratings",
             };
 
-            return GetJsonAsync<TVShowDetails>($"/tv/{tvShowId}", parameters);
+            return GetJsonAsync<TVShowDetails>($"/tv/{tvShowId}", parameters, cancellationToken);
         }
 
         // TODO: TV: GetTVShowAccountStates
@@ -1514,10 +1587,11 @@
         /// Get all of the alternative titles for a TV show..
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<AlternativeTitle>>> GetTVShowAlternativeTitlesAsync(int tvShowId)
+        public Task<HttpResponse<BasicResult<AlternativeTitle>>> GetTVShowAlternativeTitlesAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<AlternativeTitle>>($"/tv/{tvShowId}/alternative_titles");
+            return GetJsonAsync<BasicResult<AlternativeTitle>>($"/tv/{tvShowId}/alternative_titles", null, cancellationToken);
         }
 
         // TODO: TV: GetTVShowChanges
@@ -1526,51 +1600,56 @@
         /// Get the list of content ratings (certifications) that have been added to a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the TV show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<ContentRatings>>> GetTVShowContentRatingsAsync(int tvShowId)
+        public Task<HttpResponse<BasicResult<ContentRatings>>> GetTVShowContentRatingsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<ContentRatings>>($"/tv/{tvShowId}/content_ratings");
+            return GetJsonAsync<BasicResult<ContentRatings>>($"/tv/{tvShowId}/content_ratings", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the credits (cast and crew) that have been added to a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the TV show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CreditsResult>> GetTVShowCreditsAsync(int tvShowId)
+        public Task<HttpResponse<CreditsResult>> GetTVShowCreditsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CreditsResult>($"/tv/{tvShowId}/credits");
+            return GetJsonAsync<CreditsResult>($"/tv/{tvShowId}/credits", null, cancellationToken);
         }
 
         /// <summary>
         /// Get all of the episode groups that have been created for a TV show. See remarks.
         /// </summary>
         /// <remarks>
-        /// With a groupId you can call the <see cref="GetTVShowEpisodeGroupsDetailsAsync(string)"/> method.
+        /// With a groupId you can call the <see cref="GetTVShowEpisodeGroupsDetailsAsync(string, CancellationToken)"/> method.
         /// </remarks>
         /// <param name="tvShowId">Id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<EpisodeGroup>>> GetTVShowEpisodeGroupsAsync(int tvShowId)
+        public Task<HttpResponse<BasicResult<EpisodeGroup>>> GetTVShowEpisodeGroupsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<EpisodeGroup>>($"/tv/{tvShowId}/episode_groups");
+            return GetJsonAsync<BasicResult<EpisodeGroup>>($"/tv/{tvShowId}/episode_groups", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the external ids for a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the TV show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TVShowExternalIdsResult>> GetTVShowExternalIdsAsync(int tvShowId)
+        public Task<HttpResponse<TVShowExternalIdsResult>> GetTVShowExternalIdsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TVShowExternalIdsResult>($"/tv/{tvShowId}/external_ids");
+            return GetJsonAsync<TVShowExternalIdsResult>($"/tv/{tvShowId}/external_ids", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the images that belong to a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the TV show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ImagesResult>> GetTVShowImagesAsync(int tvShowId)
+        public Task<HttpResponse<ImagesResult>> GetTVShowImagesAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
@@ -1579,47 +1658,51 @@
                 parameters.Add("include_image_language", _options.ImageFallbackLanguages);
             }
 
-            return GetJsonAsync<ImagesResult>($"/tv/{tvShowId}/images", parameters);
+            return GetJsonAsync<ImagesResult>($"/tv/{tvShowId}/images", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get the keywords that have been added to a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<Keyword>>> GetTVShowKeywordsAsync(int tvShowId)
+        public Task<HttpResponse<BasicResult<Keyword>>> GetTVShowKeywordsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<Keyword>>($"/tv/{tvShowId}/keywords");
+            return GetJsonAsync<BasicResult<Keyword>>($"/tv/{tvShowId}/keywords", null, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of recommended movies for a tv show.
         /// </summary>
         /// <param name="tvShowId">The id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetTVShowRecommendationsAsync(int tvShowId)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetTVShowRecommendationsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<PagedResult<TVShow>>($"/tv/{tvShowId}/recommendations");
+            return GetJsonAsync<PagedResult<TVShow>>($"/tv/{tvShowId}/recommendations", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the reviews for a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<ReviewResult>> GetTVShowReviewsAsync(int tvShowId)
+        public Task<HttpResponse<ReviewResult>> GetTVShowReviewsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<ReviewResult>($"/tv/{tvShowId}/reviews");
+            return GetJsonAsync<ReviewResult>($"/tv/{tvShowId}/reviews", null, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of seasons or episodes that have been screened in a film festival or theatre.
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<ScreenedTheatrically>>> GetTVShowScreenedTheatricallyAsync(int tvShowId)
+        public Task<HttpResponse<BasicResult<ScreenedTheatrically>>> GetTVShowScreenedTheatricallyAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<ScreenedTheatrically>>($"/tv/{tvShowId}/screened_theatrically");
+            return GetJsonAsync<BasicResult<ScreenedTheatrically>>($"/tv/{tvShowId}/screened_theatrically", null, cancellationToken);
         }
 
         /// <summary>
@@ -1628,35 +1711,38 @@
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="page">Specify which page to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetSimilarTVShowsAsync(int tvShowId, int page = 1)
+        public Task<HttpResponse<PagedResult<Movie>>> GetSimilarTVShowsAsync(int tvShowId, int page = 1, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<Movie>>($"/tv/{tvShowId}/similar", parameters);
+            return GetJsonAsync<PagedResult<Movie>>($"/tv/{tvShowId}/similar", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of the translations that exist for a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TranslationsResult<TVShowTranslationData>>> GetTVShowTranslationsAsync(int tvShowId)
+        public Task<HttpResponse<TranslationsResult<TVShowTranslationData>>> GetTVShowTranslationsAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TranslationsResult<TVShowTranslationData>>($"/tv/{tvShowId}/translations");
+            return GetJsonAsync<TranslationsResult<TVShowTranslationData>>($"/tv/{tvShowId}/translations", null, cancellationToken);
         }
 
         /// <summary>
         /// Get the videos that have been added to a TV show.
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<Video>>> GetTVShowVideosAsync(int tvShowId)
+        public Task<HttpResponse<BasicResult<Video>>> GetTVShowVideosAsync(int tvShowId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<Video>>($"/tv/{tvShowId}/videos");
+            return GetJsonAsync<BasicResult<Video>>($"/tv/{tvShowId}/videos", null, cancellationToken);
         }
 
         // TODO: TV: GetTVShowWatchProviders
@@ -1667,8 +1753,9 @@
         /// <param name="tvShowId">The id of the tv show.</param>
         /// <param name="value">The value of the rating which is expected to be between 0.5 and 10.0.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> SetTVShowRatingAsync(int tvShowId, double value, string sessionId)
+        public Task<HttpResponse<Response>> SetTVShowRatingAsync(int tvShowId, double value, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -1685,7 +1772,7 @@
                 value = value,
             };
 
-            return PostJsonAsync<Response>($"/tv/{tvShowId}/rating", parameters, request);
+            return PostJsonAsync<Response>($"/tv/{tvShowId}/rating", parameters, request, cancellationToken);
         }
 
         /// <summary>
@@ -1693,8 +1780,9 @@
         /// </summary>
         /// <param name="tvShowId">The id of the tv show.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> DeleteTVShowRatingAsync(int tvShowId, string sessionId)
+        public Task<HttpResponse<Response>> DeleteTVShowRatingAsync(int tvShowId, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -1706,7 +1794,7 @@
                 ["session_id"] = sessionId,
             };
 
-            return DeleteJsonAsync<Response>($"/tv/{tvShowId}/rating", parameters);
+            return DeleteJsonAsync<Response>($"/tv/{tvShowId}/rating", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1714,24 +1802,25 @@
         /// This is a live response and will continuously change.
         /// </summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TVShowDetails>> GetLatestTVShowAsync()
+        public Task<HttpResponse<TVShowDetails>> GetLatestTVShowAsync(CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TVShowDetails>("/tv/latest");
+            return GetJsonAsync<TVShowDetails>("/tv/latest", null, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of TV shows that are airing today. This query is purely day based as we do not currently support airing times.
         /// </summary>
         /// <param name="page">Specify which page to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetAiringTodayTVShowsAsync(int page = 1)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetAiringTodayTVShowsAsync(int page = 1, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<TVShow>>("/tv/airing_today", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>("/tv/airing_today", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1739,45 +1828,48 @@
         /// This query looks for any TV show that has an episode with an air date in the next 7 days.
         /// </summary>
         /// <param name="page">Specify which page to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetOnTheAirTVShowsAsync(int page = 1)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetOnTheAirTVShowsAsync(int page = 1, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<TVShow>>("/tv/on_the_air", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>("/tv/on_the_air", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of the current popular TV shows on tmdb. This list updates daily.
         /// </summary>
         /// <param name="page">Specify which page to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetPopularTVShowsAsync(int page = 1)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetPopularTVShowsAsync(int page = 1, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<TVShow>>("/tv/popular", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>("/tv/popular", parameters, cancellationToken);
         }
 
         /// <summary>
         /// Get a list of the top rated TV shows on tmdb.
         /// </summary>
         /// <param name="page">Specify which page to query.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<TVShow>>> GetTopRatedTVShowsAsync(int page = 1)
+        public Task<HttpResponse<PagedResult<TVShow>>> GetTopRatedTVShowsAsync(int page = 1, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
                 ["page"] = page.ToString(CultureInfo.InvariantCulture),
             };
 
-            return GetJsonAsync<PagedResult<TVShow>>("/tv/top_rated", parameters);
+            return GetJsonAsync<PagedResult<TVShow>>("/tv/top_rated", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1785,10 +1877,11 @@
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<SeasonDetails>> GetTVShowSeasonDetailsAsync(int tvShowId, int seasonNumber)
+        public Task<HttpResponse<SeasonDetails>> GetTVShowSeasonDetailsAsync(int tvShowId, int seasonNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<SeasonDetails>($"/tv/{tvShowId}/season/{seasonNumber}");
+            return GetJsonAsync<SeasonDetails>($"/tv/{tvShowId}/season/{seasonNumber}", null, cancellationToken);
         }
 
         // TODO: TV Seasons: GetTVShowSeasonAccountStates
@@ -1800,10 +1893,11 @@
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<CreditsResult>> GetTVShowSeasonCreditsAsync(int tvShowId, int seasonNumber)
+        public Task<HttpResponse<CreditsResult>> GetTVShowSeasonCreditsAsync(int tvShowId, int seasonNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<CreditsResult>($"/tv/{tvShowId}/season/{seasonNumber}/credits");
+            return GetJsonAsync<CreditsResult>($"/tv/{tvShowId}/season/{seasonNumber}/credits", null, cancellationToken);
         }
 
         /// <summary>
@@ -1811,10 +1905,11 @@
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<SeasonExternalIds>> GetTVShowSeasonExternalIdsAsync(int tvShowId, int seasonNumber)
+        public Task<HttpResponse<SeasonExternalIds>> GetTVShowSeasonExternalIdsAsync(int tvShowId, int seasonNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<SeasonExternalIds>($"/tv/{tvShowId}/season/{seasonNumber}/external_ids");
+            return GetJsonAsync<SeasonExternalIds>($"/tv/{tvShowId}/season/{seasonNumber}/external_ids", null, cancellationToken);
         }
 
         /// <summary>
@@ -1822,8 +1917,9 @@
         /// </summary>
         /// <param name="tvShowId">Id of the TV show.</param>
         /// <param name="seasonNumber">Season number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<SeasonImagesResult>> GetTVShowSeasonImagesAsync(int tvShowId, int seasonNumber)
+        public Task<HttpResponse<SeasonImagesResult>> GetTVShowSeasonImagesAsync(int tvShowId, int seasonNumber, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>();
 
@@ -1832,7 +1928,7 @@
                 parameters.Add("include_image_language", _options.ImageFallbackLanguages);
             }
 
-            return GetJsonAsync<SeasonImagesResult>($"/tv/{tvShowId}/season/{seasonNumber}/images", parameters);
+            return GetJsonAsync<SeasonImagesResult>($"/tv/{tvShowId}/season/{seasonNumber}/images", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1840,10 +1936,11 @@
         /// </summary>
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TranslationsResult<SeasonTranslationData>>> GetTVShowSeasonTranslationsAsync(int tvShowId, int seasonNumber)
+        public Task<HttpResponse<TranslationsResult<SeasonTranslationData>>> GetTVShowSeasonTranslationsAsync(int tvShowId, int seasonNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TranslationsResult<SeasonTranslationData>>($"/tv/{tvShowId}/season/{seasonNumber}/translations");
+            return GetJsonAsync<TranslationsResult<SeasonTranslationData>>($"/tv/{tvShowId}/season/{seasonNumber}/translations", null, cancellationToken);
         }
 
         /// <summary>
@@ -1851,10 +1948,11 @@
         /// </summary>
         /// <param name="tvShowId">Id of the TV show.</param>
         /// <param name="seasonNumber">Season number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<Video>>> GetTVShowSeasonVideosAsync(int tvShowId, int seasonNumber)
+        public Task<HttpResponse<BasicResult<Video>>> GetTVShowSeasonVideosAsync(int tvShowId, int seasonNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<Video>>($"/tv/{tvShowId}/season/{seasonNumber}/videos");
+            return GetJsonAsync<BasicResult<Video>>($"/tv/{tvShowId}/season/{seasonNumber}/videos", null, cancellationToken);
         }
 
         /// <summary>
@@ -1863,10 +1961,11 @@
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
         /// <param name="episodeNumber">Episode number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<EpisodeDetails>> GetTVShowEpisodeDetailsAsync(int tvShowId, int seasonNumber, int episodeNumber)
+        public Task<HttpResponse<EpisodeDetails>> GetTVShowEpisodeDetailsAsync(int tvShowId, int seasonNumber, int episodeNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<EpisodeDetails>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}");
+            return GetJsonAsync<EpisodeDetails>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}", null, cancellationToken);
         }
 
         // TODO: TV Episodes: GetTVShowEpisodeAccountStates
@@ -1878,10 +1977,11 @@
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
         /// <param name="episodeNumber">Episode number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<EpisodeCreditsResult>> GetTVShowEpisodeCreditsAsync(int tvShowId, int seasonNumber, int episodeNumber)
+        public Task<HttpResponse<EpisodeCreditsResult>> GetTVShowEpisodeCreditsAsync(int tvShowId, int seasonNumber, int episodeNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<EpisodeCreditsResult>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/credits");
+            return GetJsonAsync<EpisodeCreditsResult>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/credits", null, cancellationToken);
         }
 
         /// <summary>
@@ -1890,10 +1990,11 @@
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
         /// <param name="episodeNumber">Episode number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<EpisodeExternalIds>> GetTVShowEpisodeExternalIdsAsync(int tvShowId, int seasonNumber, int episodeNumber)
+        public Task<HttpResponse<EpisodeExternalIds>> GetTVShowEpisodeExternalIdsAsync(int tvShowId, int seasonNumber, int episodeNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<EpisodeExternalIds>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/external_ids");
+            return GetJsonAsync<EpisodeExternalIds>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/external_ids", null, cancellationToken);
         }
 
         /// <summary>
@@ -1902,10 +2003,11 @@
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
         /// <param name="episodeNumber">Episode number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<EpisodeImagesResult>> GetTVShowEpisodeImagesAsync(int tvShowId, int seasonNumber, int episodeNumber)
+        public Task<HttpResponse<EpisodeImagesResult>> GetTVShowEpisodeImagesAsync(int tvShowId, int seasonNumber, int episodeNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<EpisodeImagesResult>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/images");
+            return GetJsonAsync<EpisodeImagesResult>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/images", null, cancellationToken);
         }
 
         /// <summary>
@@ -1914,10 +2016,11 @@
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
         /// <param name="episodeNumber">Episode number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<TranslationsResult<EpisodeTranslationData>>> GetTVShowEpisodeTranslationsAsync(int tvShowId, int seasonNumber, int episodeNumber)
+        public Task<HttpResponse<TranslationsResult<EpisodeTranslationData>>> GetTVShowEpisodeTranslationsAsync(int tvShowId, int seasonNumber, int episodeNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<TranslationsResult<EpisodeTranslationData>>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/translations");
+            return GetJsonAsync<TranslationsResult<EpisodeTranslationData>>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/translations", null, cancellationToken);
         }
 
         /// <summary>
@@ -1928,8 +2031,9 @@
         /// <param name="episodeNumber">The episode number.</param>
         /// <param name="value">The value of the rating which is expected to be between 0.5 and 10.0.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> SetTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, double value, string sessionId)
+        public Task<HttpResponse<Response>> SetTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, double value, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -1946,7 +2050,7 @@
                 value = value,
             };
 
-            return PostJsonAsync<Response>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/rating", parameters, request);
+            return PostJsonAsync<Response>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/rating", parameters, request, cancellationToken);
         }
 
         /// <summary>
@@ -1956,8 +2060,9 @@
         /// <param name="seasonNumber">The season number.</param>
         /// <param name="episodeNumber">The episode number.</param>
         /// <param name="sessionId">A valid session id.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<Response>> DeleteTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, string sessionId)
+        public Task<HttpResponse<Response>> DeleteTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, string sessionId, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId))
             {
@@ -1969,7 +2074,7 @@
                 ["session_id"] = sessionId,
             };
 
-            return DeleteJsonAsync<Response>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/rating", parameters);
+            return DeleteJsonAsync<Response>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/rating", parameters, cancellationToken);
         }
 
         /// <summary>
@@ -1978,10 +2083,11 @@
         /// <param name="tvShowId">Id of the tv show.</param>
         /// <param name="seasonNumber">Season number.</param>
         /// <param name="episodeNumber">Episode number.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<BasicResult<Video>>> GetTVShowEpisodeVideosAsync(int tvShowId, int seasonNumber, int episodeNumber)
+        public Task<HttpResponse<BasicResult<Video>>> GetTVShowEpisodeVideosAsync(int tvShowId, int seasonNumber, int episodeNumber, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<BasicResult<Video>>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/videos");
+            return GetJsonAsync<BasicResult<Video>>($"/tv/{tvShowId}/season/{seasonNumber}/episode/{episodeNumber}/videos", null, cancellationToken);
         }
 
         /// <summary>
@@ -2000,10 +2106,11 @@
         /// </list>
         /// </remarks>
         /// <param name="episodeGroupId">If of the episode group.</param>
+        /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<EpisodeGroupDetails>> GetTVShowEpisodeGroupsDetailsAsync(string episodeGroupId)
+        public Task<HttpResponse<EpisodeGroupDetails>> GetTVShowEpisodeGroupsDetailsAsync(string episodeGroupId, CancellationToken cancellationToken = default)
         {
-            return GetJsonAsync<EpisodeGroupDetails>($"/tv/episode_group/{episodeGroupId}");
+            return GetJsonAsync<EpisodeGroupDetails>($"/tv/episode_group/{episodeGroupId}", null, cancellationToken);
         }
 
         /// <summary>
@@ -2089,7 +2196,7 @@
             return builder.ToString();
         }
 
-        private async Task<HttpResponse<T>> DeleteJsonAsync<T>(string requestUrl, object obj, CancellationToken cancellationToken = default)
+        private async Task<HttpResponse<T>> DeleteJsonAsync<T>(string requestUrl, object obj, CancellationToken cancellationToken)
             where T : Response
         {
             using var request = CreateRequest(HttpMethod.Delete, requestUrl, null);
@@ -2101,7 +2208,7 @@
                 .ConfigureAwait(false);
         }
 
-        private async Task<HttpResponse<T>> DeleteJsonAsync<T>(string requestUrl, Dictionary<string, object> parameters, CancellationToken cancellationToken = default)
+        private async Task<HttpResponse<T>> DeleteJsonAsync<T>(string requestUrl, Dictionary<string, object> parameters, CancellationToken cancellationToken)
             where T : Response
         {
             using var request = CreateRequest(HttpMethod.Delete, requestUrl, parameters);
@@ -2110,7 +2217,7 @@
                 .ConfigureAwait(false);
         }
 
-        private async Task<HttpResponse<T>> PostJsonAsync<T>(string requestUrl, object obj, CancellationToken cancellationToken = default)
+        private async Task<HttpResponse<T>> PostJsonAsync<T>(string requestUrl, object obj, CancellationToken cancellationToken)
             where T : Response
         {
             using var request = CreateRequest(HttpMethod.Post, requestUrl, null);
@@ -2122,7 +2229,7 @@
                 .ConfigureAwait(false);
         }
 
-        private async Task<HttpResponse<T>> PostJsonAsync<T>(string requestUrl, Dictionary<string, object> parameters, object obj, CancellationToken cancellationToken = default)
+        private async Task<HttpResponse<T>> PostJsonAsync<T>(string requestUrl, Dictionary<string, object> parameters, object obj, CancellationToken cancellationToken)
             where T : Response
         {
             using var request = CreateRequest(HttpMethod.Post, requestUrl, parameters);
@@ -2134,7 +2241,7 @@
                 .ConfigureAwait(false);
         }
 
-        private async Task<HttpResponse<T>> GetJsonAsync<T>(string requestUrl, Dictionary<string, object>? parameters = null, CancellationToken cancellationToken = default)
+        private async Task<HttpResponse<T>> GetJsonAsync<T>(string requestUrl, Dictionary<string, object>? parameters, CancellationToken cancellationToken)
             where T : Response
         {
             using var request = CreateRequest(HttpMethod.Get, requestUrl, parameters);
