@@ -101,7 +101,7 @@ Start:
 
             var result = await _service.SearchMoviesAsync(search);
 
-            foreach (var item in result.Results)
+            foreach (var item in result.Response.Results)
             {
                 Console.WriteLine("Title: {0}", item.Title);
                 Console.WriteLine("ReleaseDate: {0}", item.ReleaseDate);
@@ -123,7 +123,7 @@ Start:
 
             var result = await _service.SearchTVShowsAsync(search);
 
-            foreach (var item in result.Results)
+            foreach (var item in result.Response.Results)
             {
                 Console.WriteLine("Name: {0}", item.Name);
                 Console.WriteLine("FirstAirDate: {0}", item.FirstAirDate);
@@ -134,34 +134,34 @@ Start:
 
         private static async Task GetMovieDetailsAsync()
         {
-            // Captain Marvel
-            var item = await _service.GetMovieDetailsAsync(299537);
+            // The Odyssey
+            var result = await _service.GetMovieDetailsAsync(1368337);
 
-            Console.WriteLine("Title: {0}", item.Title);
-            Console.WriteLine("ReleaseDate: {0}", item.ReleaseDate);
-            Console.WriteLine("Overview: {0}", item.Overview);
+            Console.WriteLine("Title: {0}", result.Response.Title);
+            Console.WriteLine("ReleaseDate: {0}", result.Response.ReleaseDate);
+            Console.WriteLine("Overview: {0}", result.Response.Overview);
             Console.WriteLine("******************************");
         }
 
         private static async Task GetTVShowDetailsAsync()
         {
             // Fleabag
-            var item = await _service.GetTVShowDetailsAsync(67070);
+            var result = await _service.GetTVShowDetailsAsync(67070);
 
-            Console.WriteLine("Name: {0}", item.Name);
-            Console.WriteLine("FirstAirDate: {0}", item.FirstAirDate);
-            Console.WriteLine("NumberOfSeasons: {0}", item.NumberOfSeasons);
-            Console.WriteLine("NumberOfEpisodes: {0}", item.NumberOfEpisodes);
-            Console.WriteLine("Overview: {0}", item.Overview);
+            Console.WriteLine("Name: {0}", result.Response.Name);
+            Console.WriteLine("FirstAirDate: {0}", result.Response.FirstAirDate);
+            Console.WriteLine("NumberOfSeasons: {0}", result.Response.NumberOfSeasons);
+            Console.WriteLine("NumberOfEpisodes: {0}", result.Response.NumberOfEpisodes);
+            Console.WriteLine("Overview: {0}", result.Response.Overview);
             Console.WriteLine("******************************");
         }
 
         private static async Task GetMovieImagesAsync()
         {
-            // Captain Marvel
-            var items = await _service.GetMovieImagesAsync(299537);
+            // The Odyssey
+            var result = await _service.GetMovieImagesAsync(1368337);
 
-            foreach (var item in items.Posters)
+            foreach (var item in result.Response.Posters)
             {
                 string posterUrl = _service.GetPosterImageUrl(item.FilePath);
                 Console.WriteLine(posterUrl);
@@ -171,9 +171,9 @@ Start:
         private static async Task GetTVShowImagesAsync()
         {
             // Fleabag
-            var items = await _service.GetTVShowImagesAsync(67070);
+            var result = await _service.GetTVShowImagesAsync(67070);
 
-            foreach (var item in items.Posters)
+            foreach (var item in result.Response.Posters)
             {
                 string posterUrl = _service.GetPosterImageUrl(item.FilePath);
                 Console.WriteLine(posterUrl);
@@ -182,10 +182,10 @@ Start:
 
         private static async Task GetMovieRecommendationsAsync()
         {
-            // Captain Marvel
-            var items = await _service.GetMovieRecommendationsAsync(299537);
+            // The Odyssey
+            var result = await _service.GetMovieRecommendationsAsync(1368337);
 
-            foreach (var item in items.Results)
+            foreach (var item in result.Response.Results)
             {
                 Console.WriteLine("Title: {0}", item.Title);
                 Console.WriteLine("ReleaseDate: {0}", item.ReleaseDate);
@@ -198,9 +198,9 @@ Start:
         private static async Task GetTVShowRecommendationsAsync()
         {
             // Fleabag
-            var items = await _service.GetTVShowRecommendationsAsync(67070);
+            var result = await _service.GetTVShowRecommendationsAsync(67070);
 
-            foreach (var item in items.Results)
+            foreach (var item in result.Response.Results)
             {
                 Console.WriteLine("Name: {0}", item.Name);
                 Console.WriteLine("FirstAirDate: {0}", item.FirstAirDate);
@@ -214,13 +214,13 @@ Start:
             // Avengers
             var collection = await _service.GetCollectionDetailsAsync(86311);
 
-            string posterUrl = _service.GetPosterImageUrl(collection.PosterPath, PosterSize.Original);
+            Console.WriteLine("Name: {0}", collection.Response.Name);
+            Console.WriteLine("Overview: {0}", collection.Response.Overview);
 
-            Console.WriteLine("Name: {0}", collection.Name);
-            Console.WriteLine("Overview: {0}", collection.Overview);
+            string posterUrl = _service.GetPosterImageUrl(collection.Response.PosterPath, PosterSize.Original);
             Console.WriteLine("PosterPath: {0}", posterUrl);
 
-            foreach (var part in collection.Parts)
+            foreach (var part in collection.Response.Parts)
             {
                 Console.WriteLine("\n- Title: {0}", part.Title);
                 Console.WriteLine("- ReleaseDate: {0}", part.ReleaseDate);
@@ -236,7 +236,7 @@ Start:
 
             Console.WriteLine("- As Cast:");
 
-            foreach (var item in result.Cast)
+            foreach (var item in result.Response.Cast)
             {
                 Console.WriteLine("Title: {0}", item.Title);
                 Console.WriteLine("Character: {0}", item.Character);
@@ -245,7 +245,7 @@ Start:
 
             Console.WriteLine("\n- As Crew:\n");
 
-            foreach (var item in result.Crew)
+            foreach (var item in result.Response.Crew)
             {
                 Console.WriteLine("Title: {0}", item.Title);
                 Console.WriteLine("Job: {0}", item.Job);
@@ -261,7 +261,7 @@ Start:
 
             Console.WriteLine("- As Cast:");
 
-            foreach (var item in result.Cast)
+            foreach (var item in result.Response.Cast)
             {
                 Console.WriteLine("Name: {0}", item.Name);
                 Console.WriteLine("Character: {0}", item.Character);
@@ -271,7 +271,7 @@ Start:
 
             Console.WriteLine("\n- As Crew:\n");
 
-            foreach (var item in result.Crew)
+            foreach (var item in result.Response.Crew)
             {
                 Console.WriteLine("Name: {0}", item.Name);
                 Console.WriteLine("Job: {0}", item.Job);
@@ -286,7 +286,7 @@ Start:
             // Benedict Cumberbatch
             var result = await _service.GetPersonCombinedCreditsAsync(71580);
 
-            foreach (var item in result.Cast)
+            foreach (var item in result.Response.Cast)
             {
                 if (item.MediaType == "movie")
                 {
@@ -315,7 +315,7 @@ Start:
 
             var items = await _service.DiscoverMoviesAsync(discover);
 
-            foreach (var item in items.Results)
+            foreach (var item in items.Response.Results)
             {
                 Console.WriteLine("Title: {0}", item.Title);
                 Console.WriteLine("ReleaseDate: {0}", item.ReleaseDate);
@@ -333,7 +333,7 @@ Start:
 
             var items = await _service.DiscoverTVShowsAsync(discover);
 
-            foreach (var item in items.Results)
+            foreach (var item in items.Response.Results)
             {
                 Console.WriteLine("Name: {0}", item.Name);
                 Console.WriteLine("FirstAirDate: {0}", item.FirstAirDate);
@@ -356,12 +356,12 @@ Start:
             // Step 1: Create a request token.
             var result = await _service.CreateRequestTokenAsync();
 
-            Console.WriteLine("Success: {0}", result.Success);
-            Console.WriteLine("ExpiresAt: {0}", result.ExpiresAt);
-            Console.WriteLine("RequestToken: {0}", result.RequestToken);
+            Console.WriteLine("Success: {0}", result.Response.Success);
+            Console.WriteLine("ExpiresAt: {0}", result.Response.ExpiresAt);
+            Console.WriteLine("RequestToken: {0}", result.Response.RequestToken);
 
             // Step 2: Ask for the user permission.
-            var url = result.GetAuthenticationUrl();
+            var url = result.Response.GetAuthenticationUrl();
 
             // Open the browser to authenticate.
             var info = new ProcessStartInfo
@@ -377,13 +377,13 @@ Start:
             Console.ReadKey();
 
             // Step 3: Create a session id.
-            var session = await _service.CreateSessionAsync(result.RequestToken);
+            var session = await _service.CreateSessionAsync(result.Response.RequestToken);
 
-            Console.WriteLine("Success: {0}", session.Success);
-            Console.WriteLine("SessionId: {0}", session.SessionId);
+            Console.WriteLine("Success: {0}", session.Response.Success);
+            Console.WriteLine("SessionId: {0}", session.Response.SessionId);
 
             // Store the session id.
-            sessionId = session.SessionId;
+            sessionId = session.Response.SessionId;
         }
 
         private static async Task GetAccountDetailsAsync()
@@ -396,12 +396,12 @@ Start:
 
             var account = await _service.GetAccountDetailsAsync(sessionId);
 
-            Console.WriteLine("Id: {0}", account.Id);
-            Console.WriteLine("Name: {0}", account.Name);
-            Console.WriteLine("Username: {0}", account.Username);
-            Console.WriteLine("Iso639_1: {0}", account.Iso639_1);
-            Console.WriteLine("Iso3166_1: {0}", account.Iso3166_1);
-            Console.WriteLine("IncludeAdult: {0}", account.IncludeAdult);
+            Console.WriteLine("Id: {0}", account.Response.Id);
+            Console.WriteLine("Name: {0}", account.Response.Name);
+            Console.WriteLine("Username: {0}", account.Response.Username);
+            Console.WriteLine("Iso639_1: {0}", account.Response.Iso639_1);
+            Console.WriteLine("Iso3166_1: {0}", account.Response.Iso3166_1);
+            Console.WriteLine("IncludeAdult: {0}", account.Response.IncludeAdult);
         }
 
         private static async Task GetErrorAsync()
@@ -410,10 +410,17 @@ Start:
             {
                 var result = await _service.CreateSessionAsync("1234");
 
-                // When 'options.UseEnsureSuccessStatusCode' is false.
-                Console.WriteLine("Success: {0}", result.Success);
+                Console.WriteLine("IsSuccessStatusCode: {0}", result.IsSuccessStatusCode);
                 Console.WriteLine("StatusCode: {0}", result.StatusCode);
-                Console.WriteLine("StatusMessage: {0}", result.StatusMessage);
+                Console.WriteLine();
+
+                // When 'options.UseEnsureSuccessStatusCode' is false.
+                if (result.Response is not null)
+                {
+                    Console.WriteLine("Success: {0}", result.Response.Success);
+                    Console.WriteLine("StatusCode: {0}", result.Response.StatusCode);
+                    Console.WriteLine("StatusMessage: {0}", result.Response.StatusMessage);
+                }
             }
             catch (HttpRequestException ex)
             {

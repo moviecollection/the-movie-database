@@ -22,126 +22,126 @@ namespace MovieCollection.TheMovieDatabase
     public class TheMovieDatabaseService
     {
         public TheMovieDatabaseService(System.Net.Http.HttpClient httpClient, MovieCollection.TheMovieDatabase.TheMovieDatabaseOptions options) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.RequestTokenResult> CreateRequestTokenAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.SessionResult> CreateSessionAsync(string requestToken) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.SessionResult> CreateSessionWithLoginAsync(string username, string password, string requestToken) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> DeleteMovieRatingAsync(int movieId, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> DeleteSessionAsync(string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> DeleteTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> DeleteTVShowRatingAsync(int tvShowId, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> DiscoverMoviesAsync(MovieCollection.TheMovieDatabase.Models.NewDiscoverMovie discover) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> DiscoverMoviesAsync(int? primaryReleaseYear = default, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> DiscoverTVShowsAsync(MovieCollection.TheMovieDatabase.Models.NewDiscoverTVShow discover) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> DiscoverTVShowsAsync(int? firstAirDateYear = default, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Find> FindByExternalIdAsync(string externalId, string externalSource = "imdb_id") { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.AccountDetails> GetAccountDetailsAsync(string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetAccountFavoriteMoviesAsync(int accountId, string sessionId, int? page = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetAccountFavoriteTVShowsAsync(int accountId, string sessionId, int? page = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetAccountMovieWatchlistAsync(int accountId, string sessionId, int? page = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.RatedMovie>> GetAccountRatedMoviesAsync(int accountId, string sessionId, int? page = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.RatedEpisode>> GetAccountRatedTVShowEpisodesAsync(int accountId, string sessionId, int? page = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.RatedTVShow>> GetAccountRatedTVShowsAsync(int accountId, string sessionId, int? page = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetAccountTVShowWatchlistAsync(int accountId, string sessionId, int? page = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetAiringTodayTVShowsAsync(int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.RequestTokenResult>> CreateRequestTokenAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.SessionResult>> CreateSessionAsync(string requestToken) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.SessionResult>> CreateSessionWithLoginAsync(string username, string password, string requestToken) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> DeleteMovieRatingAsync(int movieId, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> DeleteSessionAsync(string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> DeleteTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> DeleteTVShowRatingAsync(int tvShowId, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> DiscoverMoviesAsync(MovieCollection.TheMovieDatabase.Models.NewDiscoverMovie discover) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> DiscoverMoviesAsync(int? primaryReleaseYear = default, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> DiscoverTVShowsAsync(MovieCollection.TheMovieDatabase.Models.NewDiscoverTVShow discover) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> DiscoverTVShowsAsync(int? firstAirDateYear = default, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Find>> FindByExternalIdAsync(string externalId, string externalSource = "imdb_id") { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.AccountDetails>> GetAccountDetailsAsync(string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetAccountFavoriteMoviesAsync(int accountId, string sessionId, int? page = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetAccountFavoriteTVShowsAsync(int accountId, string sessionId, int? page = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetAccountMovieWatchlistAsync(int accountId, string sessionId, int? page = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.RatedMovie>>> GetAccountRatedMoviesAsync(int accountId, string sessionId, int? page = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.RatedEpisode>>> GetAccountRatedTVShowEpisodesAsync(int accountId, string sessionId, int? page = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.RatedTVShow>>> GetAccountRatedTVShowsAsync(int accountId, string sessionId, int? page = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetAccountTVShowWatchlistAsync(int accountId, string sessionId, int? page = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetAiringTodayTVShowsAsync(int page = 1) { }
         public string GetBackdropImageUrl(string filePath, MovieCollection.TheMovieDatabase.Enums.BackdropSize size = 2) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CollectionDetails> GetCollectionDetailsAsync(int collectionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ImagesResult> GetCollectionImagesAsync(int collectionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.CollectionTranslationData>> GetCollectionTranslationsAsync(int collectionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.CompanyName>> GetCompanyAlternativeNamesAsync(int companyId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CompanyDetails> GetCompanyDetailsAsync(int companyId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.OrganizationImages> GetCompanyImagesAsync(int companyId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CreditDetailsResult> GetCreditDetailsAsync(string creditId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.KeywordDetails> GetKeywordDetailsAsync(int keywordId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetKeywordMoviesAsync(int keywordId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.MovieDetails> GetLatestMovieAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PersonDetails> GetLatestPersonAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TVShowDetails> GetLatestTVShowAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CollectionDetails>> GetCollectionDetailsAsync(int collectionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ImagesResult>> GetCollectionImagesAsync(int collectionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.CollectionTranslationData>>> GetCollectionTranslationsAsync(int collectionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.CompanyName>>> GetCompanyAlternativeNamesAsync(int companyId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CompanyDetails>> GetCompanyDetailsAsync(int companyId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.OrganizationImages>> GetCompanyImagesAsync(int companyId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CreditDetailsResult>> GetCreditDetailsAsync(string creditId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.KeywordDetails>> GetKeywordDetailsAsync(int keywordId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetKeywordMoviesAsync(int keywordId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.MovieDetails>> GetLatestMovieAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonDetails>> GetLatestPersonAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TVShowDetails>> GetLatestTVShowAsync() { }
         public string GetLogoImageUrl(string filePath, MovieCollection.TheMovieDatabase.Enums.LogoSize size = 4) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.AlternativeTitle>> GetMovieAlternativeTitlesAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CertificationsResult> GetMovieCertificationsAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CreditsResult> GetMovieCreditsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.MovieDetails> GetMovieDetailsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ExternalIds> GetMovieExternalIdsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.GenresResult> GetMovieGenresAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ImagesResult> GetMovieImagesAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.KeywordsResult> GetMovieKeywordsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.MovieListResult> GetMovieListsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetMovieRecommendationsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.ReleaseDatesResult>> GetMovieReleaseDatesAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ReviewResult> GetMovieReviewsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.MovieTranslationData>> GetMovieTranslationsAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>> GetMovieVideosAsync(int movieId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.CompanyName>> GetNetworkAlternativeNamesAsync(int networkId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.NetworkDetails> GetNetworkDetailsAsync(int networkId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.OrganizationImages> GetNetworkImagesAsync(int networkId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.NowPlayingResult> GetNowPlayingAsync(int page = 1, string region = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetOnTheAirTVShowsAsync(int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PersonCombinedCredits> GetPersonCombinedCreditsAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PersonDetails> GetPersonDetailsAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ExternalIds> GetPersonExternalIdsAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PersonImageResult> GetPersonImagesAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PersonMovieCredits> GetPersonMovieCreditsAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PersonTVShowCredits> GetPersonTVShowCreditsAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Image>> GetPersonTaggedImagesAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.PersonTranslationData>> GetPersonTranslationsAsync(int personId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetPopularMoviesAsync(int page = 1, string region = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Person>> GetPopularPeopleAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetPopularTVShowsAsync(int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.AlternativeTitle>>> GetMovieAlternativeTitlesAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CertificationsResult>> GetMovieCertificationsAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CreditsResult>> GetMovieCreditsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.MovieDetails>> GetMovieDetailsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ExternalIds>> GetMovieExternalIdsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.GenresResult>> GetMovieGenresAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ImagesResult>> GetMovieImagesAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.KeywordsResult>> GetMovieKeywordsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.MovieListResult>> GetMovieListsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetMovieRecommendationsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.ReleaseDatesResult>>> GetMovieReleaseDatesAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ReviewResult>> GetMovieReviewsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.MovieTranslationData>>> GetMovieTranslationsAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>>> GetMovieVideosAsync(int movieId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.CompanyName>>> GetNetworkAlternativeNamesAsync(int networkId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NetworkDetails>> GetNetworkDetailsAsync(int networkId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.OrganizationImages>> GetNetworkImagesAsync(int networkId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NowPlayingResult>> GetNowPlayingAsync(int page = 1, string region = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetOnTheAirTVShowsAsync(int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonCombinedCredits>> GetPersonCombinedCreditsAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonDetails>> GetPersonDetailsAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ExternalIds>> GetPersonExternalIdsAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonImageResult>> GetPersonImagesAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonMovieCredits>> GetPersonMovieCreditsAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonTVShowCredits>> GetPersonTVShowCreditsAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Image>>> GetPersonTaggedImagesAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.PersonTranslationData>>> GetPersonTranslationsAsync(int personId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetPopularMoviesAsync(int page = 1, string region = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Person>>> GetPopularPeopleAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetPopularTVShowsAsync(int page = 1) { }
         public string GetPosterImageUrl(string filePath, MovieCollection.TheMovieDatabase.Enums.PosterSize size = 4) { }
         public string GetProfileImageUrl(string filePath, MovieCollection.TheMovieDatabase.Enums.ProfileSize size = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ReviewDetails> GetReviewDetailsAsync(string reviewId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetSimilarMoviesAsync(int movieId, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetSimilarTVShowsAsync(int tvShowId, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ReviewDetails>> GetReviewDetailsAsync(string reviewId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetSimilarMoviesAsync(int movieId, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetSimilarTVShowsAsync(int tvShowId, int page = 1) { }
         public string GetStillImageUrl(string filePath, MovieCollection.TheMovieDatabase.Enums.StillSize size = 2) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.AlternativeTitle>> GetTVShowAlternativeTitlesAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CertificationsResult> GetTVShowCertificationsAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.ContentRatings>> GetTVShowContentRatingsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CreditsResult> GetTVShowCreditsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TVShowDetails> GetTVShowDetailsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.EpisodeCreditsResult> GetTVShowEpisodeCreditsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.EpisodeDetails> GetTVShowEpisodeDetailsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.EpisodeExternalIds> GetTVShowEpisodeExternalIdsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.EpisodeGroup>> GetTVShowEpisodeGroupsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.EpisodeGroupDetails> GetTVShowEpisodeGroupsDetailsAsync(string episodeGroupId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.EpisodeImagesResult> GetTVShowEpisodeImagesAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.EpisodeTranslationData>> GetTVShowEpisodeTranslationsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>> GetTVShowEpisodeVideosAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TVShowExternalIdsResult> GetTVShowExternalIdsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.GenresResult> GetTVShowGenresAsync() { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ImagesResult> GetTVShowImagesAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Keyword>> GetTVShowKeywordsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetTVShowRecommendationsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.ReviewResult> GetTVShowReviewsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.ScreenedTheatrically>> GetTVShowScreenedTheatricallyAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.CreditsResult> GetTVShowSeasonCreditsAsync(int tvShowId, int seasonNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.SeasonDetails> GetTVShowSeasonDetailsAsync(int tvShowId, int seasonNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.SeasonExternalIds> GetTVShowSeasonExternalIdsAsync(int tvShowId, int seasonNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.SeasonImagesResult> GetTVShowSeasonImagesAsync(int tvShowId, int seasonNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.SeasonTranslationData>> GetTVShowSeasonTranslationsAsync(int tvShowId, int seasonNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>> GetTVShowSeasonVideosAsync(int tvShowId, int seasonNumber) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.TVShowTranslationData>> GetTVShowTranslationsAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>> GetTVShowVideosAsync(int tvShowId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetTopRatedMoviesAsync(int page = 1, string region = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetTopRatedTVShowsAsync(int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> GetTrendingMoviesAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Person>> GetTrendingPeopleAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> GetTrendingTVShowsAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.NowPlayingResult> GetUpcomingMoviesAsync(int page = 1, string region = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.SearchCollection>> SearchCollectionsAsync(string query, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Organization>> SearchCompaniesAsync(string query, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Keyword>> SearchKeywordsAsync(string query, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> SearchMoviesAsync(MovieCollection.TheMovieDatabase.Models.NewSearchMovie search) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>> SearchMoviesAsync(string query, int? primaryReleaseYear = default, int? year = default, int page = 1, string region = null) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.SearchPeople>> SearchPeopleAsync(string query, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> SearchTVShowsAsync(MovieCollection.TheMovieDatabase.Models.NewSearchTVShow search) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>> SearchTVShowsAsync(string query, int? firstAirYear = default, int page = 1) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> SetMovieFavoriteAsync(int movieId, bool isFavorite, int accountId, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> SetMovieRatingAsync(int movieId, double value, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> SetMovieWatchlistAsync(int movieId, bool isWatchlist, int accountId, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> SetTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, double value, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> SetTVShowFavoriteAsync(int tvShowId, bool isFavorite, int accountId, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> SetTVShowRatingAsync(int tvShowId, double value, string sessionId) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.Response> SetTVShowWatchlistAsync(int tvShowId, bool isWatchlist, int accountId, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.AlternativeTitle>>> GetTVShowAlternativeTitlesAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CertificationsResult>> GetTVShowCertificationsAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.ContentRatings>>> GetTVShowContentRatingsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CreditsResult>> GetTVShowCreditsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TVShowDetails>> GetTVShowDetailsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.EpisodeCreditsResult>> GetTVShowEpisodeCreditsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.EpisodeDetails>> GetTVShowEpisodeDetailsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.EpisodeExternalIds>> GetTVShowEpisodeExternalIdsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.EpisodeGroup>>> GetTVShowEpisodeGroupsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.EpisodeGroupDetails>> GetTVShowEpisodeGroupsDetailsAsync(string episodeGroupId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.EpisodeImagesResult>> GetTVShowEpisodeImagesAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.EpisodeTranslationData>>> GetTVShowEpisodeTranslationsAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>>> GetTVShowEpisodeVideosAsync(int tvShowId, int seasonNumber, int episodeNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TVShowExternalIdsResult>> GetTVShowExternalIdsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.GenresResult>> GetTVShowGenresAsync() { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ImagesResult>> GetTVShowImagesAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Keyword>>> GetTVShowKeywordsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetTVShowRecommendationsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.ReviewResult>> GetTVShowReviewsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.ScreenedTheatrically>>> GetTVShowScreenedTheatricallyAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.CreditsResult>> GetTVShowSeasonCreditsAsync(int tvShowId, int seasonNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.SeasonDetails>> GetTVShowSeasonDetailsAsync(int tvShowId, int seasonNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.SeasonExternalIds>> GetTVShowSeasonExternalIdsAsync(int tvShowId, int seasonNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.SeasonImagesResult>> GetTVShowSeasonImagesAsync(int tvShowId, int seasonNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.SeasonTranslationData>>> GetTVShowSeasonTranslationsAsync(int tvShowId, int seasonNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>>> GetTVShowSeasonVideosAsync(int tvShowId, int seasonNumber) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.TVShowTranslationData>>> GetTVShowTranslationsAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>>> GetTVShowVideosAsync(int tvShowId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetTopRatedMoviesAsync(int page = 1, string region = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetTopRatedTVShowsAsync(int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetTrendingMoviesAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Person>>> GetTrendingPeopleAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetTrendingTVShowsAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NowPlayingResult>> GetUpcomingMoviesAsync(int page = 1, string region = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.SearchCollection>>> SearchCollectionsAsync(string query, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Organization>>> SearchCompaniesAsync(string query, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Keyword>>> SearchKeywordsAsync(string query, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> SearchMoviesAsync(MovieCollection.TheMovieDatabase.Models.NewSearchMovie search) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> SearchMoviesAsync(string query, int? primaryReleaseYear = default, int? year = default, int page = 1, string region = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.SearchPeople>>> SearchPeopleAsync(string query, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> SearchTVShowsAsync(MovieCollection.TheMovieDatabase.Models.NewSearchTVShow search) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> SearchTVShowsAsync(string query, int? firstAirYear = default, int page = 1) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> SetMovieFavoriteAsync(int movieId, bool isFavorite, int accountId, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> SetMovieRatingAsync(int movieId, double value, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> SetMovieWatchlistAsync(int movieId, bool isWatchlist, int accountId, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> SetTVShowEpisodeRatingAsync(int tvShowId, int seasonNumber, int episodeNumber, double value, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> SetTVShowFavoriteAsync(int tvShowId, bool isFavorite, int accountId, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> SetTVShowRatingAsync(int tvShowId, double value, string sessionId) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.Response>> SetTVShowWatchlistAsync(int tvShowId, bool isWatchlist, int accountId, string sessionId) { }
     }
 }
 namespace MovieCollection.TheMovieDatabase.Enums
@@ -743,6 +743,13 @@ namespace MovieCollection.TheMovieDatabase.Models
         [Newtonsoft.Json.JsonProperty("order")]
         public int Order { get; set; }
     }
+    public class HttpResponse<T>
+    {
+        public HttpResponse() { }
+        public bool IsSuccessStatusCode { get; }
+        public T Response { get; }
+        public System.Net.HttpStatusCode StatusCode { get; }
+    }
     public class Image
     {
         public Image() { }
@@ -1232,7 +1239,7 @@ namespace MovieCollection.TheMovieDatabase.Models
         [Newtonsoft.Json.JsonProperty("status_code")]
         public int? StatusCode { get; set; }
         [Newtonsoft.Json.JsonProperty("status_message")]
-        public string StatusMessage { get; set; }
+        public string? StatusMessage { get; set; }
         [Newtonsoft.Json.JsonProperty("success")]
         public bool? Success { get; set; }
     }

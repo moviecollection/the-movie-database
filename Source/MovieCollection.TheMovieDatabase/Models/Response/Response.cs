@@ -8,12 +8,13 @@
         public bool? Success { get; set; }
 
         /// <summary>
-        /// Gets or sets the tmdb status code (not an http status code).
+        /// Gets or sets the tmdb status code.
         /// </summary>
+        /// <remarks>This is different from http status code.</remarks>
         [JsonProperty("status_code")]
         public int? StatusCode { get; set; }
 
         [JsonProperty("status_message")]
-        public string StatusMessage { get; set; }
+        public string? StatusMessage { get; set; }
     }
 }
