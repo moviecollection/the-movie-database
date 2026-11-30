@@ -4,7 +4,7 @@ namespace MovieCollection.TheMovieDatabase
 {
     public static class AuthenticationExtensions
     {
-        public static string GetAuthenticationUrl(this MovieCollection.TheMovieDatabase.Models.RequestTokenResult result, string redirectTo = null) { }
+        public static string GetAuthenticationUrl(this MovieCollection.TheMovieDatabase.Models.RequestTokenResult result, string? redirectTo = null) { }
     }
     public class TheMovieDatabaseOptions
     {
@@ -74,7 +74,7 @@ namespace MovieCollection.TheMovieDatabase
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.CompanyName>>> GetNetworkAlternativeNamesAsync(int networkId, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NetworkDetails>> GetNetworkDetailsAsync(int networkId, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.OrganizationImages>> GetNetworkImagesAsync(int networkId, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NowPlayingResult>> GetNowPlayingAsync(int page = 1, string region = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NowPlayingResult>> GetNowPlayingAsync(int page = 1, string? region = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetOnTheAirTVShowsAsync(int page = 1, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonCombinedCredits>> GetPersonCombinedCreditsAsync(int personId, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonDetails>> GetPersonDetailsAsync(int personId, System.Threading.CancellationToken cancellationToken = default) { }
@@ -84,7 +84,7 @@ namespace MovieCollection.TheMovieDatabase
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PersonTVShowCredits>> GetPersonTVShowCreditsAsync(int personId, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Image>>> GetPersonTaggedImagesAsync(int personId, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.PersonTranslationData>>> GetPersonTranslationsAsync(int personId, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetPopularMoviesAsync(int page = 1, string region = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetPopularMoviesAsync(int page = 1, string? region = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Person>>> GetPopularPeopleAsync(System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetPopularTVShowsAsync(int page = 1, System.Threading.CancellationToken cancellationToken = default) { }
         public string GetPosterImageUrl(string filePath, MovieCollection.TheMovieDatabase.Enums.PosterSize size = 4) { }
@@ -121,17 +121,17 @@ namespace MovieCollection.TheMovieDatabase
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>>> GetTVShowSeasonVideosAsync(int tvShowId, int seasonNumber, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.TranslationsResult<MovieCollection.TheMovieDatabase.Models.TVShowTranslationData>>> GetTVShowTranslationsAsync(int tvShowId, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.BasicResult<MovieCollection.TheMovieDatabase.Models.Video>>> GetTVShowVideosAsync(int tvShowId, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetTopRatedMoviesAsync(int page = 1, string region = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetTopRatedMoviesAsync(int page = 1, string? region = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetTopRatedTVShowsAsync(int page = 1, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> GetTrendingMoviesAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Person>>> GetTrendingPeopleAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> GetTrendingTVShowsAsync(MovieCollection.TheMovieDatabase.Enums.TimeWindow timeWindow, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NowPlayingResult>> GetUpcomingMoviesAsync(int page = 1, string region = null, System.Threading.CancellationToken cancellationToken = default) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.NowPlayingResult>> GetUpcomingMoviesAsync(int page = 1, string? region = null, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.SearchCollection>>> SearchCollectionsAsync(string query, int page = 1, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Organization>>> SearchCompaniesAsync(string query, int page = 1, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Keyword>>> SearchKeywordsAsync(string query, int page = 1, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> SearchMoviesAsync(MovieCollection.TheMovieDatabase.Models.NewSearchMovie search, System.Threading.CancellationToken cancellationToken = default) { }
-        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> SearchMoviesAsync(string query, int? primaryReleaseYear = default, int? year = default, int page = 1, string region = null) { }
+        public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.Movie>>> SearchMoviesAsync(string query, int? primaryReleaseYear = default, int? year = default, int page = 1, string? region = null) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.SearchPeople>>> SearchPeopleAsync(string query, int page = 1, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> SearchTVShowsAsync(MovieCollection.TheMovieDatabase.Models.NewSearchTVShow search, System.Threading.CancellationToken cancellationToken = default) { }
         public System.Threading.Tasks.Task<MovieCollection.TheMovieDatabase.Models.HttpResponse<MovieCollection.TheMovieDatabase.Models.PagedResult<MovieCollection.TheMovieDatabase.Models.TVShow>>> SearchTVShowsAsync(string query, int? firstAirYear = default, int page = 1) { }
@@ -969,20 +969,20 @@ namespace MovieCollection.TheMovieDatabase.Models
     public class NewSearchMovie
     {
         public NewSearchMovie() { }
-        public string Language { get; set; }
+        public string? Language { get; set; }
         public int? Page { get; set; }
         public int? PrimaryReleaseYear { get; set; }
-        public string Query { get; set; }
-        public string Region { get; set; }
+        public string? Query { get; set; }
+        public string? Region { get; set; }
         public int? Year { get; set; }
     }
     public class NewSearchTVShow
     {
         public NewSearchTVShow() { }
         public int? FirstAirDateYear { get; set; }
-        public string Language { get; set; }
+        public string? Language { get; set; }
         public int? Page { get; set; }
-        public string Query { get; set; }
+        public string? Query { get; set; }
     }
     public class NowPlayingDates
     {

@@ -49,12 +49,12 @@
         /// <summary>
         /// Gets or sets the genre ids that you want to include in the results.
         /// </summary>
-        public List<int> WithGenreIds { get; set; }
+        public List<int> WithGenreIds { get; set; } = [];
 
         /// <summary>
         /// Gets or sets the genre ids that you want to exclude from the results.
         /// </summary>
-        public List<int> WithoutGenreIds { get; set; }
+        public List<int> WithoutGenreIds { get; set; } = [];
 
         // TODO: Add the missing filters.
     }

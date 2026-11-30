@@ -13,8 +13,8 @@
         /// </summary>
         /// <param name="result">The request token result.</param>
         /// <param name="redirectTo">A url to redirect to after user approved the request token.</param>
-        /// <returns>A string contaning the url to authenticate the user.</returns>
-        public static string GetAuthenticationUrl(this RequestTokenResult result, string redirectTo = null)
+        /// <returns>A string containing the url to authenticate the user.</returns>
+        public static string GetAuthenticationUrl(this RequestTokenResult result, string? redirectTo = null)
         {
             if (result is null)
             {

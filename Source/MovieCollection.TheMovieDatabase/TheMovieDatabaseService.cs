@@ -1055,7 +1055,7 @@
         /// <param name="region">Specific country.</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<NowPlayingResult>> GetNowPlayingAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<NowPlayingResult>> GetNowPlayingAsync(int page = 1, string? region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1078,7 +1078,7 @@
         /// <param name="region">Specific country.</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetPopularMoviesAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<PagedResult<Movie>>> GetPopularMoviesAsync(int page = 1, string? region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1100,7 +1100,7 @@
         /// <param name="region">Specific country.</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> GetTopRatedMoviesAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<PagedResult<Movie>>> GetTopRatedMoviesAsync(int page = 1, string? region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1124,7 +1124,7 @@
         /// <param name="region">Specific country.</param>
         /// <param name="cancellationToken">The cancellation token to cancel the operation.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<NowPlayingResult>> GetUpcomingMoviesAsync(int page = 1, string region = null, CancellationToken cancellationToken = default)
+        public Task<HttpResponse<NowPlayingResult>> GetUpcomingMoviesAsync(int page = 1, string? region = null, CancellationToken cancellationToken = default)
         {
             var parameters = new Dictionary<string, object>()
             {
@@ -1419,7 +1419,7 @@
         /// <param name="page">Page number to query.</param>
         /// <param name="region">Specific country.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public Task<HttpResponse<PagedResult<Movie>>> SearchMoviesAsync(string query, int? primaryReleaseYear = null, int? year = null, int page = 1, string region = null)
+        public Task<HttpResponse<PagedResult<Movie>>> SearchMoviesAsync(string query, int? primaryReleaseYear = null, int? year = null, int page = 1, string? region = null)
         {
             var search = new NewSearchMovie
             {
