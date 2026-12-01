@@ -5,7 +5,7 @@ namespace MovieCollection.TheMovieDatabase.Models
     public class HttpResponse<T>
     {
         /// <summary>
-        /// Gets or sets the response content.
+        /// Gets the response content.
         /// </summary>
         public T? Response { get; internal set; }
 
@@ -15,7 +15,7 @@ namespace MovieCollection.TheMovieDatabase.Models
         public bool IsSuccessStatusCode { get; internal set; }
 
         /// <summary>
-        /// Gets or sets the status code of the HTTP response.
+        /// Gets the status code of the HTTP response.
         /// </summary>
         public HttpStatusCode StatusCode { get; internal set; }
     }
